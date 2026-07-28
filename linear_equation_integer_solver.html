@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二元一次方程式の整数解検索</title>
+<style>
+body{font-family:sans-serif;max-width:900px;margin:20px auto;padding:20px}
+input{width:80px;padding:6px}
+table{border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #ccc;padding:6px 12px}
+</style>
+</head>
+<body>
+<h2>ax + by = c の整数解検索</h2>
+<p>a,b,c を入力すると、x,y が -50～50 の整数である解を表示します。</p>
+
+a=<input id="a" type="number" value="2">
+b=<input id="b" type="number" value="3">
+c=<input id="c" type="number" value="12">
+<button onclick="solve()">検索</button>
+
+<p id="count"></p>
+
+<table id="tbl" style="display:none">
+<thead><tr><th>No.</th><th>x</th><th>y</th></tr></thead>
+<tbody id="body"></tbody>
+</table>
+
+<script>
+function solve(){
+ const a=Number(document.getElementById('a').value);
+ const b=Number(document.getElementById('b').value);
+ const c=Number(document.getElementById('c').value);
+
+ const body=document.getElementById('body');
+ body.innerHTML='';
+
+ let n=0;
+ for(let x=-50;x<=50;x++){
+   for(let y=-50;y<=50;y++){
+     if(a*x+b*y===c){
+       n++;
+       const tr=document.createElement('tr');
+       tr.innerHTML=`<td>${n}</td><td>${x}</td><td>${y}</td>`;
+       body.appendChild(tr);
+     }
+   }
+ }
+
+ document.getElementById('count').textContent=`見つかった解：${n}組`;
+ document.getElementById('tbl').style.display=n?'table':'none';
+}
+</script>
+</body>
+</html>
